@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MY FARM | مزرعتي</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #20352a;
+      background: #f4f7f1;
+    }
+    header {
+      padding: 22px 8%;
+      background: #245c3b;
+      color: white;
+    }
+    header h1 { margin: 0; }
+    main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .welcome, .card {
+      padding: 24px;
+      margin-bottom: 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #18351f12;
+    }
+    .welcome { border-right: 6px solid #75a843; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .card h2 { margin-top: 0; color: #39784b; }
+    footer { padding: 24px; text-align: center; color: #617067; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 MY FARM</h1>
+    <p>منصة بسيطة لإدارة مزرعتك</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>مرحبا بك في مزرعتك</h2>
+      <p>تابع الحيوانات والمحاصيل والإعلانات من مكان واحد.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>🐄 الحيوانات</h2>
+        <p>أضف حيواناتك وتابع معلوماتها.</p>
+      </article>
+      <article class="card">
+        <h2>🌾 المحاصيل</h2>
+        <p>نظّم محاصيلك ومواعيد العناية بها.</p>
+      </article>
+      <article class="card">
+        <h2>🛒 السوق</h2>
+        <p>اعرض منتجات مزرعتك للبيع.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>MY FARM © 2026</footer>
+</body>
+</html>

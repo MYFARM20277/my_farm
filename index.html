@@ -2,144 +2,286 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MY FARM | مزرعتي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2e">
+  <title>MY FARM — مزرعتي</title>
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#f4f6f1;color:#26372c;font:15px Arial,sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    header{background:#194532;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-    header h1{margin:0;font-size:22px}
-    header p{margin:5px 0 0;color:#d4e4d2;font-size:13px}
-    .profile{font-size:13px}
-    main{max-width:1100px;margin:28px auto;padding:0 18px}
-    .welcome,.panel,.stat{background:#fff;border:1px solid #e6ebe2;border-radius:16px;padding:20px;margin-bottom:16px}
-    .welcome{display:flex;justify-content:space-between;align-items:center;gap:15px}
-    h2{margin:0 0 8px;font-size:20px}
-    p{line-height:1.8}
-    .muted{color:#758177;font-size:13px}
-    .button{border:0;border-radius:9px;background:#276344;color:#fff;padding:11px 15px}
-    .button:hover{background:#1d5036}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .stat{margin:0}
-    .stat span{display:block;color:#6d7a70;font-size:13px}
-    .stat strong{display:block;margin-top:10px;font-size:24px;color:#24583d}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .card{background:#fff;border:1px solid #e6ebe2;border-radius:14px;padding:16px}
-    .emoji{font-size:34px}
-    .card h3{margin:8px 0}
-    .price{color:#286342;font-weight:bold}
-    .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-    .nav button{border:1px solid #dce5da;background:#fff;color:#395544;padding:9px 13px;border-radius:9px}
-    .nav button.active{background:#194532;color:#fff}
-    .hidden{display:none!important}
-    .empty{padding:24px;text-align:center;color:#758177;background:#fff;border:1px dashed #cbd7c8;border-radius:12px}
-    dialog{width:min(440px,calc(100% - 28px));border:0;border-radius:16px;padding:22px}
-    dialog::backdrop{background:#102a1dcc}
-    label{display:block;margin:13px 0;font-size:13px}
-    input,select{width:100%;padding:11px;margin-top:6px;border:1px solid #dce5da;border-radius:9px}
-    .actions{display:flex;gap:9px;margin-top:16px}
-    .secondary{border:0;background:#edf1e9;color:#34483a;border-radius:9px;padding:10px 14px}
-    footer{text-align:center;padding:22px;color:#758177;font-size:12px}
-    @media(max-width:700px){
-      .stats{grid-template-columns:1fr}
-      .grid{grid-template-columns:1fr 1fr}
-      .welcome{align-items:flex-start;flex-direction:column}
+    :root {
+      --green:#173d2e; --green2:#24583e; --leaf:#8da66b;
+      --bg:#f5f7f2; --paper:#fff; --ink:#293b30;
+      --muted:#7e8a80; --line:#e7ece4; --gold:#e9c77e;
+      --shadow:0 10px 28px #1d35200a;
     }
-    @media(max-width:430px){.grid{grid-template-columns:1fr}header{padding:16px}}
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--ink); font:14px Arial,sans-serif }
+    button,input,select { font:inherit }
+    button { cursor:pointer }
+    .layout { min-height:100vh; display:grid; grid-template-columns:230px minmax(0,1fr) }
+    aside { background:var(--green); color:#edf3eb; padding:23px 16px; display:flex; flex-direction:column; min-height:100vh }
+    .brand { display:flex; align-items:center; gap:10px; color:white; font-size:20px; font-weight:bold; margin:0 5px 26px }
+    .brand-icon { display:grid; place-items:center; width:40px; height:40px; background:#ffffff17; border-radius:13px; font-size:22px }
+    .brand small { display:block; color:#b9c9b7; font-size:11px; font-weight:normal; margin-top:4px }
+    .farm-box { display:flex; align-items:center; gap:10px; background:#ffffff12; border:1px solid #ffffff20; border-radius:12px; padding:12px; margin-bottom:24px }
+    .farm-avatar { display:grid; place-items:center; width:36px; height:36px; background:#d9e3c6; color:var(--green); border-radius:11px; font-weight:bold }
+    .farm-box small { display:block; color:#b9c9b7; margin-top:4px; font-size:11px }
+    .nav-title { color:#9eb19d; font-size:11px; margin:0 10px 8px }
+    nav { display:grid; gap:5px }
+    nav button { text-align:right; color:#d0dbce; background:transparent; border:0; border-radius:9px; padding:12px 11px }
+    nav button:hover, nav button.active { color:white; background:#ffffff19 }
+    nav button span { display:inline-block; width:27px; font-size:17px }
+    .side-bottom { margin-top:auto; border-top:1px solid #ffffff20; padding-top:16px; color:#d2ded0; font-size:12px; line-height:1.9 }
+    main { min-width:0; display:flex; flex-direction:column }
+    header { height:66px; display:flex; align-items:center; justify-content:space-between; background:#fff; border-bottom:1px solid var(--line); padding:0 32px }
+    header .crumb { color:var(--muted); font-size:12px }
+    .wallet { background:#f4f0e4; border:1px solid #eee5ce; border-radius:10px; padding:9px 13px; color:#705c31; font-weight:bold }
+    .wallet small { font-weight:normal; margin-left:5px }
+    .content { width:min(1160px,100%); margin:0 auto; padding:28px 32px; flex:1 }
+    .page { display:none }
+    .page.active { display:block }
+    .welcome { display:flex; justify-content:space-between; align-items:center; gap:16px; background:linear-gradient(120deg,#e9efdf,#f8f7ee); border:1px solid #e3e9db; border-radius:17px; padding:24px; margin-bottom:17px }
+    .welcome .eyebrow { color:#71875b; font-size:11px; letter-spacing:1px }
+    h1 { font-size:24px; margin:8px 0 }
+    h2 { font-size:17px; margin:0 }
+    h3 { font-size:14px; margin:10px 0 6px }
+    p { line-height:1.8 }
+    .muted { color:var(--muted); font-size:12px; margin:0 }
+    .button { border:0; border-radius:9px; padding:10px 14px; background:var(--green); color:white }
+    .button:hover { background:var(--green2) }
+    .button.light { background:#fff; color:var(--green); border:1px solid var(--line) }
+    .button.gold { background:#e9c77e; color:#3e3218 }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px }
+    .stat,.panel,.animal-card,.market-card { background:var(--paper); border:1px solid var(--line); border-radius:13px; box-shadow:var(--shadow) }
+    .stat { padding:16px }
+    .stat-label { color:var(--muted); font-size:12px }
+    .stat-value { margin-top:10px; font-size:23px; font-weight:bold }
+    .stat-value small { font-size:12px; color:var(--muted); font-weight:normal }
+    .two-col { display:grid; grid-template-columns:1.25fr 1fr; gap:14px }
+    .panel { padding:17px; margin-bottom:14px }
+    .panel-head,.heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px }
+    .activity { display:grid; gap:12px }
+    .activity-row { display:flex; align-items:center; gap:10px; color:#526055; font-size:12px }
+    .activity-icon { display:grid; place-items:center; width:34px; height:34px; background:#f0f4e9; border-radius:10px; font-size:17px }
+    .section-heading { margin-bottom:17px }
+    .section-heading h1 { margin-bottom:5px }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px }
+    .animal-card,.market-card { overflow:hidden }
+    .animal-art,.market-art { height:115px; display:grid; place-items:center; background:linear-gradient(135deg,#edf2e6,#f8f4e8); font-size:52px; position:relative }
+    .market-art { background:linear-gradient(135deg,#f2eee2,#e7efe4) }
+    .tag { position:absolute; top:10px; right:10px; border-radius:20px; padding:5px 9px; background:#ffffffdd; color:#58714b; font-size:10px }
+    .card-info { padding:13px }
+    .card-info p { margin:4px 0; color:var(--muted); font-size:11px }
+    .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid var(--line); margin-top:11px; padding-top:11px }
+    .price { color:var(--green2); font-weight:bold }
+    .price small { font-weight:normal; color:var(--muted) }
+    .card-foot button { padding:7px 9px; font-size:11px }
+    .empty { grid-column:1/-1; text-align:center; padding:35px 14px; border:1px dashed #cbd6c8; border-radius:13px; color:var(--muted); background:#fff }
+    .filters { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px }
+    .filter { border:1px solid var(--line); color:#637165; background:#fff; border-radius:20px; padding:7px 12px; font-size:11px }
+    .filter.active { background:var(--green); color:#fff; border-color:var(--green) }
+    footer { border-top:1px solid var(--line); padding:14px 32px; text-align:center; color:#89948b; font-size:11px }
+    dialog { width:min(450px,calc(100% - 28px)); border:0; border-radius:15px; padding:22px; color:var(--ink); box-shadow:0 18px 65px #10251855 }
+    dialog::backdrop { background:#10251899; backdrop-filter:blur(2px) }
+    .dialog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px }
+    .close { border:0; border-radius:8px; width:32px; height:32px; background:#f0f2ed; font-size:20px }
+    label { display:block; margin:12px 0; color:#536157; font-size:12px }
+    input,select { width:100%; margin-top:6px; border:1px solid #dfe6dd; border-radius:8px; padding:11px; background:#fcfdfb }
+    .form-actions { display:flex; gap:8px; margin-top:17px }
+    #toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,15px); opacity:0; pointer-events:none; background:#183d2e; color:#fff; padding:11px 17px; border-radius:9px; transition:.2s; z-index:5 }
+    #toast.show { opacity:1; transform:translate(-50%,0) }
+    @media(max-width:950px) {
+      .layout { grid-template-columns:190px minmax(0,1fr) }
+      .content { padding:22px 20px }
+      .stats { grid-template-columns:repeat(2,1fr) }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      header { padding:0 20px }
+    }
+    @media(max-width:650px) {
+      .layout { display:block }
+      aside { min-height:auto; padding:12px 13px }
+      .brand { margin:0 3px 10px }
+      .farm-box,.nav-title,.side-bottom { display:none }
+      nav { display:flex; overflow:auto; gap:4px }
+      nav button { white-space:nowrap; padding:9px; font-size:11px }
+      nav button span { width:20px }
+      header { height:55px; padding:0 14px }
+      .content { padding:17px 13px }
+      .welcome { align-items:flex-start; flex-direction:column; padding:18px }
+      h1 { font-size:21px }
+      .two-col { grid-template-columns:1fr }
+      .stats { gap:8px }
+      .stat { padding:12px }
+      .stat-value { font-size:20px }
+      footer { padding:13px }
+    }
+    @media(max-width:390px) { .grid { grid-template-columns:1fr } }
   </style>
 </head>
 <body>
-  <header>
-    <div><h1>🌱 MY FARM</h1><p>مزرعتك، تنمو معك</p></div>
-    <div class="profile" id="farm-label">مزرعتي</div>
-  </header>
+  <div class="layout">
+    <aside>
+      <div class="brand"><span class="brand-icon">🌱</span><div>MY FARM<small>مزرعتك، تنمو معك</small></div></div>
+      <div class="farm-box"><span class="farm-avatar">م</span><div><b id="farm-name">مزرعة الأمل</b><small>مزرعتي الشخصية</small></div></div>
+      <div class="nav-title">القائمة الرئيسية</div>
+      <nav>
+        <button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
+        <button data-page="animals"><span>🐑</span>حيواناتي</button>
+        <button data-page="market"><span>🛒</span>سوق الحيوانات</button>
+      </nav>
+      <div class="side-bottom">🌿 اهتم بمزرعتك كل يوم<br>خطوة صغيرة تصنع فرقاً.</div>
+    </aside>
 
-  <main>
-    <nav class="nav">
-      <button class="active" data-view="home">الرئيسية</button>
-      <button data-view="animals">حيواناتي</button>
-      <button data-view="market">السوق</button>
-    </nav>
+    <main>
+      <header>
+        <div class="crumb">MY FARM <span> / </span><b id="crumb">الرئيسية</b></div>
+        <div class="wallet">🪙 <small>رصيد اللاعب</small><span id="balance">250,000</span> دج</div>
+      </header>
 
-    <section id="home">
-      <div class="welcome">
-        <div><h2>مرحبا بك في MY FARM 🌾</h2><p class="muted">تابع مزرعتك واعرض منتجاتك للمزارعين.</p></div>
-        <button class="button" data-open="farm-dialog">تعديل اسم المزرعة</button>
+      <div class="content">
+        <section class="page active" id="home">
+          <div class="welcome">
+            <div><span class="eyebrow">أهلاً بك في مزرعتك</span><h1>مزرعتك تكبر، خطوة بعد خطوة 🌾</h1><p class="muted">أدر حيواناتك، وتسوّق من مزارع اللاعبين.</p></div>
+            <button class="button gold" data-open="add-animal">＋ أضف حيواناً جديداً</button>
+          </div>
+          <div class="stats">
+            <article class="stat"><div class="stat-label">حيوانات مزرعتي</div><div class="stat-value"><span id="animal-count">0</span> <small>حيوان</small></div></article>
+            <article class="stat"><div class="stat-label">إعلانات السوق</div><div class="stat-value"><span id="market-count">0</span> <small>حيوان للبيع</small></div></article>
+            <article class="stat"><div class="stat-label">رصيد اللاعب</div><div class="stat-value"><span id="balance-card">250,000</span> <small>دج</small></div></article>
+            <article class="stat"><div class="stat-label">ملكية المزرعة</div><div class="stat-value" style="font-size:16px">خاصة بحسابك</div></article>
+          </div>
+          <div class="two-col">
+            <section class="panel">
+              <div class="panel-head"><h2>حيوانات مزرعتي</h2><button class="button light" data-go="animals">عرض الكل ←</button></div>
+              <div id="home-animals" class="grid"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>من السوق</h2><button class="button light" data-go="market">افتح السوق ←</button></div>
+              <div class="activity">
+                <div class="activity-row"><span class="activity-icon">🐄</span><span>اشترِ حيواناً جديداً ووسّع مزرعتك.</span></div>
+                <div class="activity-row"><span class="activity-icon">🪙</span><span>رصيدك يتغير عند الشراء والبيع.</span></div>
+                <div class="activity-row"><span class="activity-icon">🌱</span><span>الحيوانات التي تضيفها ملك لمزرعتك.</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="animals">
+          <div class="heading section-heading"><div><h1>حيوانات مزرعتي</h1><p class="muted">الحيوانات المسجلة على مزرعتك.</p></div><button class="button" data-open="add-animal">＋ إضافة حيوان</button></div>
+          <div id="animals-grid" class="grid"></div>
+        </section>
+
+        <section class="page" id="market">
+          <div class="heading section-heading"><div><h1>سوق الحيوانات</h1><p class="muted">اشترِ حيوانات جديدة أو اعرض حيواناً من مزرعتك للبيع.</p></div><button class="button" data-open="sell-animal">＋ اعرض حيواناً للبيع</button></div>
+          <div class="filters">
+            <button class="filter active" data-filter="الكل">الكل</button>
+            <button class="filter" data-filter="غنم">غنم</button>
+            <button class="filter" data-filter="أبقار">أبقار</button>
+            <button class="filter" data-filter="دواجن">دواجن</button>
+            <button class="filter" data-filter="ماعز">ماعز</button>
+          </div>
+          <div id="market-grid" class="grid"></div>
+        </section>
       </div>
-      <div class="stats">
-        <div class="stat"><span>حيوانات مزرعتي</span><strong id="animal-count">0</strong></div>
-        <div class="stat"><span>إعلاناتي في السوق</span><strong id="listing-count">0</strong></div>
-        <div class="stat"><span>ملكية المزرعة</span><strong style="font-size:18px">خاصة بحسابك</strong></div>
-      </div>
-      <section class="panel" style="margin-top:16px">
-        <div class="section-head"><h2>من السوق</h2><button class="button" data-view-link="market">افتح السوق</button></div>
-        <p class="muted">انشر إعلانك ليتعرف عليه المزارعون الآخرون.</p>
-      </section>
-    </section>
+      <footer>MY FARM © 2026 — رصيد السوق في هذه النسخة تجريبي</footer>
+    </main>
+  </div>
 
-    <section id="animals" class="hidden">
-      <div class="section-head"><h2>حيوانات مزرعتي</h2><button class="button" data-open="animal-dialog">＋ إضافة حيوان</button></div>
-      <div id="animals-grid" class="grid"></div>
-    </section>
-
-    <section id="market" class="hidden">
-      <div class="section-head"><div><h2>سوق المزارعين</h2><p class="muted">إعلانات محفوظة على هذا الجهاز في نسخة التجربة.</p></div><button class="button" data-open="listing-dialog">＋ أضف إعلاناً</button></div>
-      <div id="market-grid" class="grid"></div>
-    </section>
-  </main>
-
-  <footer>MY FARM © 2026 — تجربة أولية</footer>
-
-  <dialog id="farm-dialog">
-    <form id="farm-form">
-      <h2>اسم المزرعة</h2>
-      <label>الاسم<input name="name" required minlength="2" maxlength="60" placeholder="مثال: مزرعة الأمل"></label>
-      <div class="actions"><button class="button">حفظ</button><button class="secondary" type="button" data-close>إلغاء</button></div>
-    </form>
-  </dialog>
-
-  <dialog id="animal-dialog">
+  <dialog id="add-animal">
+    <div class="dialog-head"><h2>إضافة حيوان للمزرعة</h2><button class="close" data-close>×</button></div>
     <form id="animal-form">
-      <h2>إضافة حيوان لمزرعتك</h2>
-      <label>اسم الحيوان<input name="name" required placeholder="مثال: وردة"></label>
-      <label>النوع<input name="type" required placeholder="مثال: نعجة"></label>
-      <div class="actions"><button class="button">إضافة</button><button class="secondary" type="button" data-close>إلغاء</button></div>
+      <label>اسم الحيوان<input name="name" required maxlength="50" placeholder="مثال: وردة"></label>
+      <label>نوع الحيوان<select name="type"><option>غنم</option><option>أبقار</option><option>دواجن</option><option>ماعز</option><option>خيول</option></select></label>
+      <div class="form-actions"><button class="button">أضف إلى مزرعتي</button><button class="button light" type="button" data-close>إلغاء</button></div>
     </form>
   </dialog>
 
-  <dialog id="listing-dialog">
-    <form id="listing-form">
-      <h2>إضافة إعلان للسوق</h2>
-      <label>اسم المنتج أو الحيوان<input name="title" required placeholder="مثال: عسل طبيعي"></label>
-      <label>السعر بالدينار الجزائري<input name="price" type="number" min="1" required placeholder="مثال: 2500"></label>
-      <div class="actions"><button class="button">نشر الإعلان</button><button class="secondary" type="button" data-close>إلغاء</button></div>
+  <dialog id="sell-animal">
+    <div class="dialog-head"><h2>عرض حيوان للبيع</h2><button class="close" data-close>×</button></div>
+    <form id="sell-form">
+      <label>اختر حيواناً من مزرعتك<select name="animalId" id="sell-select" required></select></label>
+      <label>السعر بالدينار الجزائري<input name="price" type="number" min="1" required placeholder="مثال: 45000"></label>
+      <div class="form-actions"><button class="button">نشر في السوق</button><button class="button light" type="button" data-close>إلغاء</button></div>
     </form>
   </dialog>
+
+  <div id="toast" role="status"></div>
 
   <script>
-    const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
-    let animals=read("myfarm-animals"), listings=read("myfarm-listings");
-    const farmName=()=>localStorage.getItem("myfarm-name")||"مزرعتي";
-    const save=()=>{localStorage.setItem("myfarm-animals",JSON.stringify(animals));localStorage.setItem("myfarm-listings",JSON.stringify(listings))};
-    function render(){
-      document.querySelector("#farm-label").textContent="🌿 "+farmName();
-      document.querySelector("#animal-count").textContent=animals.length;
-      document.querySelector("#listing-count").textContent=listings.length;
-      document.querySelector("#animals-grid").innerHTML=animals.map(a=>`<article class="card"><div class="emoji">🐑</div><h3>${safe(a.name)}</h3><p class="muted">${safe(a.type)}</p><small>المالك: ${safe(farmName())}</small></article>`).join("")||'<div class="empty">ما زلت ما أضفت حيوانات.</div>';
-      document.querySelector("#market-grid").innerHTML=listings.map(x=>`<article class="card"><div class="emoji">🌾</div><h3>${safe(x.title)}</h3><p class="price">${Number(x.price).toLocaleString("ar-DZ")} دج</p><small class="muted">من ${safe(farmName())}</small></article>`).join("")||'<div class="empty">السوق فارغ الآن. أضف أول إعلان لمزرعتك.</div>';
+    const money = n => new Intl.NumberFormat("ar-DZ").format(n);
+    const icons = {غنم:"🐑",أبقار:"🐄",دواجن:"🐔",ماعز:"🐐",خيول:"🐎"};
+    const defaults = {
+      balance:250000,
+      animals:[
+        {id:"a1",name:"وردة",type:"غنم"},
+        {id:"a2",name:"لوزة",type:"أبقار"}
+      ],
+      market:[
+        {id:"m1",name:"نعجة سواكني",type:"غنم",price:42000,seller:"مزرعة النخيل"},
+        {id:"m2",name:"عجل بلدي",type:"أبقار",price:185000,seller:"مزرعة الخير"},
+        {id:"m3",name:"دجاج بياض",type:"دواجن",price:12000,seller:"مزرعة السهل"},
+        {id:"m4",name:"عنزة شامية",type:"ماعز",price:56000,seller:"مزرعة الربيع"}
+      ]
+    };
+    function loadState(){
+      try { return {...defaults,...JSON.parse(localStorage.getItem("myfarm-game-v1")||"{}")} }
+      catch { return structuredClone(defaults) }
     }
-    function safe(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-    document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
-    document.querySelectorAll("[data-view-link]").forEach(b=>b.onclick=()=>show(b.dataset.viewLink));
-    function show(view){document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hidden",s.id!==view));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view))}
-    document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
-    document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-    document.querySelector("#farm-form").onsubmit=e=>{e.preventDefault();localStorage.setItem("myfarm-name",e.target.name.value.trim());e.target.closest("dialog").close();render()};
-    document.querySelector("#animal-form").onsubmit=e=>{e.preventDefault();animals.push({name:e.target.name.value.trim(),type:e.target.type.value.trim()});save();e.target.closest("dialog").close();e.target.reset();render()};
-    document.querySelector("#listing-form").onsubmit=e=>{e.preventDefault();listings.push({title:e.target.title.value.trim(),price:e.target.price.value});save();e.target.closest("dialog").close();e.target.reset();render()};
+    let state=loadState(), currentFilter="الكل";
+    function save(){localStorage.setItem("myfarm-game-v1",JSON.stringify(state))}
+    function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function toast(text){
+      const t=document.querySelector("#toast");t.textContent=text;t.classList.add("show");
+      clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400)
+    }
+    function animalCard(a){
+      return `<article class="animal-card"><div class="animal-art">${icons[a.type]||"🐾"}<span class="tag">${safe(a.type)}</span></div><div class="card-info"><h3>${safe(a.name)}</h3><p>المالك: مزرعة الأمل</p><div class="card-foot"><span class="muted">ضمن ممتلكاتك</span></div></div></article>`
+    }
+    function marketCard(a){
+      const own=a.seller==="أنت";
+      return `<article class="market-card"><div class="market-art">${icons[a.type]||"🐾"}<span class="tag">${safe(a.type)}</span></div><div class="card-info"><h3>${safe(a.name)}</h3><p>البائع: ${safe(a.seller)}</p><div class="card-foot"><span class="price">${money(a.price)} <small>دج</small></span>${own?'<span class="muted">إعلانك</span>':`<button class="button" data-buy="${safe(a.id)}">شراء</button>`}</div></div></article>`
+    }
+    function render(){
+      document.querySelector("#balance").textContent=money(state.balance);
+      document.querySelector("#balance-card").textContent=money(state.balance);
+      document.querySelector("#animal-count").textContent=state.animals.length;
+      document.querySelector("#market-count").textContent=state.market.length;
+      document.querySelector("#animals-grid").innerHTML=state.animals.map(animalCard).join("")||'<div class="empty">ما عندك حيوانات بعد. أضف أول حيوان لمزرعتك.</div>';
+      document.querySelector("#home-animals").innerHTML=state.animals.slice(0,2).map(animalCard).join("")||'<div class="empty">أضف أول حيوان إلى مزرعتك.</div>';
+      const shown=state.market.filter(a=>currentFilter==="الكل"||a.type===currentFilter);
+      document.querySelector("#market-grid").innerHTML=shown.map(marketCard).join("")||'<div class="empty">ما كاين حتى حيوان في هذا القسم حالياً.</div>';
+      document.querySelector("#sell-select").innerHTML=state.animals.map(a=>`<option value="${safe(a.id)}">${safe(a.name)} — ${safe(a.type)}</option>`).join("");
+    }
+    function showPage(id){
+      document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+      document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+      document.querySelector("#crumb").textContent={home:"الرئيسية",animals:"حيواناتي",market:"سوق الحيوانات"}[id];
+    }
+    document.addEventListener("click",e=>{
+      const page=e.target.closest("[data-page]");if(page){showPage(page.dataset.page);return}
+      const go=e.target.closest("[data-go]");if(go){showPage(go.dataset.go);return}
+      const open=e.target.closest("[data-open]");if(open){render();document.getElementById(open.dataset.open).showModal();return}
+      const close=e.target.closest("[data-close]");if(close){close.closest("dialog").close();return}
+      const filter=e.target.closest("[data-filter]");if(filter){currentFilter=filter.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===filter));render();return}
+      const buy=e.target.closest("[data-buy]");if(buy){
+        const item=state.market.find(a=>a.id===buy.dataset.buy);if(!item)return;
+        if(state.balance<item.price){toast("رصيدك ما يكفي لشراء هذا الحيوان.");return}
+        state.balance-=item.price;
+        state.animals.push({id:"a"+Date.now(),name:item.name,type:item.type});
+        state.market=state.market.filter(a=>a.id!==item.id);save();render();toast("تم الشراء وإضافة الحيوان إلى مزرعتك.")
+      }
+    });
+    document.querySelector("#animal-form").addEventListener("submit",e=>{
+      e.preventDefault();const f=e.currentTarget;
+      state.animals.push({id:"a"+Date.now(),name:f.elements.name.value.trim(),type:f.elements.type.value});
+      save();f.closest("dialog").close();f.reset();render();toast("تمت إضافة الحيوان إلى ممتلكاتك.")
+    });
+    document.querySelector("#sell-form").addEventListener("submit",e=>{
+      e.preventDefault();const f=e.currentTarget,id=f.elements.animalId.value;
+      const animal=state.animals.find(a=>a.id===id),price=Number(f.elements.price.value);
+      if(!animal||price<1)return;
+      state.animals=state.animals.filter(a=>a.id!==id);
+      state.market.unshift({id:"m"+Date.now(),name:animal.name,type:animal.type,price,seller:"أنت"});
+      save();f.closest("dialog").close();f.reset();render();showPage("market");toast("تم عرض الحيوان في السوق.")
+    });
     render();
   </script>
 </body>
